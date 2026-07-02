@@ -13,10 +13,11 @@
             "justMyCode": false
         },
         {
-            "name": "Vision Transformer",
+            "name": "Train Vision Transformer",
             "type": "debugpy",
             "request": "launch",
-            "program": "H:/Work/ai_development_sandbox/vision_transformer/main.py",
+            "program": "${workspaceFolder}/main.py",
+            "args": ["-c", "${workspaceFolder}/config.yaml"],
             "console": "integratedTerminal",
             "justMyCode": false
         }

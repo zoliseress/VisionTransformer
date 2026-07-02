@@ -1,0 +1,49 @@
+# Training hyperparameters.
+training:
+  epochs: 35
+  learning_rate: 0.01
+  loss: CrossEntropyLoss
+  optimizer:
+    name: AdamW
+    weight_decay: 0.05
+  scheduler:
+    name: ReduceLROnPlateau
+    factor: 0.1
+    patience: 2
+    threshold_mode: abs  # Can be 'rel' or 'abs'
+    min_lr: 0.0001
+  batch_size:
+    train: 128
+    val: 64
+    test: 128
+
+# Dataset configuration.
+data:
+  dataset: MNIST
+  root: data
+  split:
+    train: 55000
+    val: 5000
+    seed: 42
+
+# Vision Transformer model configuration.
+model:
+  # The input image dimensions (C, H, W) for the model. For MNIST, this is (1, 28, 28).
+  chw: [1, 28, 28]
+  # The number of patches to divide the image into.
+  num_patches: 7
+  # Number of Transformer blocks.
+  num_blocks: 2
+  # Number of attention heads in each Transformer block.
+  num_heads: 4
+  # The dimension of the embedding space for each patch.
+  hidden_dim: 16
+  # The output dimension of the model (number of classes).
+  out_dim: 10
+
+# Other settings related to runtime environment.
+runtime:
+  # Set to -1 for CPU, 0 for first GPU, 1 for second GPU, etc.
+  gpu_id: 0
+  # The trained model will be saved to this directory.
+  output_dir: output

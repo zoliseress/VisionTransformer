@@ -2,7 +2,7 @@
 import torch
 import torch.nn as nn
 
-from utils import get_device, get_positional_encodings, make_patches
+from utils import get_positional_encodings, make_patches
 
 
 class MultiHeadSelfAttention(nn.Module):
@@ -218,7 +218,7 @@ class ViT(nn.Module):
             The number of hidden dimensions. It reduces the patch size to this size.
             By default it is 8.
         num_heads: int, optional
-            Number of heads. By default it is 2.
+            Number of attention heads in each Transformer block. By default it is 2.
         out_dim: int, optional
             Output dimension. By default it is 10.
         """
@@ -292,8 +292,8 @@ class ViT(nn.Module):
         
         n, _, _, _ = images.shape  # batch, channel, height, width
 
-        # Make patches from the input and map them to the given size.
-        patches = make_patches(images, self.num_patches).to(get_device())
+        # Make patches from the input.
+        patches = make_patches(images, self.num_patches)
 
         # Tokenization:
         # Map the vector corresponding to each patch to the hidden size dimension.

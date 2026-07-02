@@ -3,14 +3,6 @@ import numpy as np
 import torch
 
 
-def get_device() -> torch.device:
-    """
-    Get the device.
-    """
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    return device
-
-
 def get_positional_encodings(sequence_length: int, dim: int) -> torch.Tensor:
     """
     Positional encoding allows the model to understand where each patch would be placed
